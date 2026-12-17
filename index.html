@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morgan Potter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --ink: #262220;
+    --muted: #8A8580;
+    --line: rgba(38,34,32,0.12);
+    --accent: #7E9487;
+    --sky: #7FB2D9;
+    --debonair: #A9BBBF;
+    --sagepaint: #7C8E76;
+    --alabaster: #EEEBE2;
+    --rose: #C5547A;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #FAF8F4; --ink: #262220; --muted: #8A8580; --line: rgba(38,34,32,0.12); --accent: #7E9487;
+      --sky: #7FB2D9; --debonair: #A9BBBF; --sagepaint: #7C8E76; --alabaster: #EEEBE2; --rose: #C5547A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #FAF8F4; --ink: #262220; --muted: #8A8580; --line: rgba(38,34,32,0.12); --accent: #7E9487;
+    --sky: #7FB2D9; --debonair: #A9BBBF; --sagepaint: #7C8E76; --alabaster: #EEEBE2; --rose: #C5547A;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Jost', sans-serif; font-weight: 400; min-height: 100%;
+  }
+  section { scroll-margin-top: 90px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(24px, 6vw, 70px); }
+
+  nav {
+    display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center;
+    padding: 20px clamp(24px, 6vw, 70px); position: sticky; top: 0;
+    background-color: var(--debonair);
+    background-image: url("assets/e743fabd525b63b887a8.png");
+    background-repeat: repeat; background-size: 360px 360px;
+    z-index: 30; border-bottom: 1px solid var(--line);
+  }
+  .wordmark { grid-column: 2; font-family: 'Mrs Saint Delafield', cursive; font-weight: 700; font-size: clamp(50px,7vw,80px); color: #FFFFFF; text-align: center; line-height: 1;
+    }
+  .nav-links { display: flex; flex-wrap: nowrap; gap: clamp(10px, 1.6vw, 24px); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-links.left { grid-column: 1; justify-content: flex-start; }
+  .nav-links.right { grid-column: 3; justify-content: flex-end; }
+  .nav-links a { color: #FFFFFF; text-decoration: none; white-space: nowrap; }
+  .nav-links a:hover { color: var(--ink); }
+  .menu-btn { display: none; background: none; border: 1px solid rgba(255,255,255,0.5); width: 36px; height: 36px; align-items: center; justify-content: center; cursor: pointer; grid-column: 3; justify-self: end; }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 15px; height: 1px; background: #FFFFFF; position: relative; }
+  .menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; }
+  .menu-btn span::before { top: -5px; } .menu-btn span::after { top: 5px; }
+  @media (max-width: 1050px) {
+    nav { grid-template-columns: 1fr auto; }
+    .wordmark { grid-column: 1; }
+    .menu-btn { display: flex; grid-column: 2; }
+    .nav-links { display: none; }
+    nav.menu-open .nav-links {
+      display: flex; flex-direction: column; gap: 14px; justify-content: flex-start;
+      grid-column: 1 / -1; background: var(--debonair);
+      padding: 14px clamp(24px,6vw,70px);
+    }
+    nav.menu-open .nav-links.right { border-top: 1px solid var(--line); }
+    nav.menu-open .wordmark { grid-row: 1; }
+    nav.menu-open .menu-btn { grid-row: 1; }
+  }
+
+  /* --- Hero: full photo, statement line below --- */
+  .hero-band { padding: 0 clamp(24px, 6vw, 70px); }
+  .hero-photo { width: 100%; max-width: 420px; aspect-ratio: 1/1; margin: 40px auto 0; overflow: hidden; border: 14px solid var(--debonair); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .statement { text-align: center; padding: clamp(50px,7vw,86px) 0 clamp(30px,4vw,44px); }
+  .statement h1 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(30px,5vw,54px); letter-spacing: 0.01em; margin: 0 0 22px; }
+  .statement p { font-size: 16px; line-height: 1.8; color: var(--muted); max-width: 56ch; margin: 0 auto; }
+  .statement .cta { display: inline-block; margin-top: 26px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+
+  /* --- Section header --- */
+  .section-pad { padding: clamp(60px,8vw,100px) 0; border-top: 1px solid var(--line); }
+  .section-head { text-align: center; margin-bottom: clamp(40px,5vw,60px); }
+  .section-head .kicker { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .section-head h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(26px,3.6vw,40px); margin: 0; }
+
+  /* --- Work grid (photography / interior design) --- */
+  .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(24px,3vw,40px); }
+  @media (max-width: 720px) { .work-grid { grid-template-columns: 1fr; } }
+  .work-item .frame { aspect-ratio: 4/5; background: #EFEBE3; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; text-align: center; overflow: hidden; }
+  .work-item .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .work-item .cap { margin-top: 16px; text-align: center; }
+  .work-item .cap h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 19px; margin: 0 0 6px; }
+  .work-item .cap a { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .work-item .cap a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* --- Top 10s: simple editorial lists --- */
+  .list-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px,4vw,50px); max-width: 1000px; margin: 0 auto; }
+  @media (max-width: 680px) { .list-grid { grid-template-columns: 1fr; } }
+  .list-col h3 { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; font-size: 18px; margin: 0 0 16px; text-align: center; }
+  .list-col ol { margin: 0; padding: 0; list-style: none; counter-reset: li; text-align: center; }
+  .list-col li { counter-increment: li; font-size: 14.5px; line-height: 2.1; color: var(--muted); }
+  .list-col li::before { content: counter(li) " — "; color: var(--ink); }
+
+  /* --- Contact --- */
+  .contact-wrap { text-align: center; }
+  .contact-wrap .links { display: flex; justify-content: center; gap: 28px; margin-top: 20px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .contact-wrap a { color: var(--ink); text-decoration: none; }
+  .contact-wrap a:hover { color: var(--accent); }
+
+  /* --- Project spotlight sections, with fretwork-bordered photos --- */
+  .spotlight { padding: clamp(50px,7vw,0px) 0; }
+  .spotlight-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+  @media (max-width: 860px) { .spotlight-grid { grid-template-columns: 1fr; min-height: auto; } }
+  .spotlight.reverse .spotlight-grid { direction: rtl; }
+  .spotlight.reverse .spotlight-grid > * { direction: ltr; }
+
+  .spotlight-photo { position: relative; padding: 34px; display: flex; align-items: center; justify-content: center; overflow: hidden; align-self: center; justify-self: center; width: min(calc(100% - 60px), 760px); margin: 30px 0; }
+  .spotlight-photo .fret-edge {
+    position: absolute; background-repeat: repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='13'%3E%3Cg fill='none' stroke='white' stroke-width='1.1'%3E%3Cpath d='M0 11 Q5.5 2 11 11 Q16.5 2 22 11'/%3E%3Ccircle cx='5.5' cy='6.5' r='0.9' fill='white' stroke='none'/%3E%3Ccircle cx='16.5' cy='6.5' r='0.9' fill='white' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .spotlight-photo .fret-edge.top, .spotlight-photo .fret-edge.bottom { left: 0; right: 0; height: 14px; background-size: 22px 13px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%); }
+  .spotlight-photo .fret-edge.top { top: 0; } .spotlight-photo .fret-edge.bottom { bottom: 0; transform: scaleY(-1); }
+  .spotlight-photo .fret-edge.left, .spotlight-photo .fret-edge.right { top: 0; bottom: 0; width: 14px; clip-path: polygon(0 0, 100% 14px, 100% calc(100% - 14px), 0 100%);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='22'%3E%3Cg fill='none' stroke='white' stroke-width='1.1'%3E%3Cpath d='M11 0 Q2 5.5 11 11 Q2 16.5 11 22'/%3E%3Ccircle cx='6.5' cy='5.5' r='0.9' fill='white' stroke='none'/%3E%3Ccircle cx='6.5' cy='16.5' r='0.9' fill='white' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 13px 22px; }
+  .spotlight-photo .fret-edge.left { left: 0; } .spotlight-photo .fret-edge.right { right: 0; transform: scaleX(-1); }
+
+  .spotlight-main { position: relative; z-index: 1; width: 100%; aspect-ratio: 1/1; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .spotlight-main img, .spotlight-main .ph { width: 100%; height: 100%; object-fit: cover; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); font-size: 13px; }
+
+  .spotlight-text { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: clamp(40px,6vw,60px); color: #fff; }
+  .spotlight-text h2 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(32px,4.4vw,52px); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 16px; }
+  .spotlight-text p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px; opacity: 0.88; margin: 0 0 26px; }
+  .spotlight-text a.btn {
+    display: inline-block; background: var(--rose); color: #fff; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 26px; text-decoration: none;
+  }
+
+  /* --- Resume content sections --- */
+  .entry-list { display: flex; flex-direction: column; gap: 36px; max-width: 760px; margin: 0 auto; }
+  .entry { }
+  .entry-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .entry-top h3 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 19px; margin: 0; }
+  .entry-top .meta { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .entry .role { font-size: 13.5px; font-style: italic; color: var(--accent); margin: 2px 0 10px; }
+  .entry ul { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.8; color: var(--ink); }
+  .entry ul li { margin-bottom: 4px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; max-width: 900px; margin: 0 auto; }
+  @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+  .two-col h3 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 18px; margin: 0 0 14px; text-align: center; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .skill-pills span { font-size: 12.5px; border: 1px solid var(--line); border-radius: 100px; padding: 6px 14px; }
+
+
+  [hidden] { display: none !important; }
+  .back-link { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+
+  /* --- Photo gallery --- */
+  .masonry { column-count: 2; column-gap: clamp(16px,2.4vw,28px); }
+  @media (max-width: 560px) { .masonry { column-count: 1; } }
+  .m-item { margin: 0 0 clamp(16px,2.4vw,28px); break-inside: avoid; }
+  .m-item img { width: 100%; height: auto; display: block; }
+
+  /* --- Interior design projects --- */
+  .proj { margin-top: clamp(50px,7vw,80px); }
+  .proj:first-of-type { margin-top: 0; }
+  .proj-title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; font-size: clamp(22px,2.8vw,28px); text-align: center; margin: 0 0 28px; }
+
+  .proj-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px,2.4vw,28px); align-items: start; }
+  @media (max-width: 560px) { .proj-pair { grid-template-columns: 1fr; } }
+  .m-fig { margin: 0; }
+  .m-fig img { width: 100%; height: auto; display: block; }
+  .m-fig figcaption { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: center; margin-top: 10px; }
+  .proj-wide { margin-top: clamp(16px,2.4vw,28px); }
+
+  .proj-pair.dorm { grid-template-columns: 7fr 13fr; align-items: center; }
+  @media (max-width: 560px) { .proj-pair.dorm { grid-template-columns: 1fr; } }
+
+  .proj-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px,2.4vw,28px); align-items: start; margin-top: clamp(16px,2.4vw,28px); }
+  @media (max-width: 700px) { .proj-trio { grid-template-columns: 1fr; } }
+
+  .proj-pair + .proj-pair { margin-top: clamp(16px,2.4vw,28px); }
+
+  .spotlight.reverse .spotlight-photo { width: min(calc(100% - 60px), 560px); }
+  .spotlight.reverse .spotlight-main { aspect-ratio: 2 / 3; }
+  .spotlight.reverse .spotlight-main img { object-position: 50% 75% !important; }
+
+  .list-col.wide { grid-column: 1 / -1; max-width: 780px; width: 100%; justify-self: center; }
+  .list-col.wide li { line-height: 1.8; margin-bottom: 12px; }
+
+  .proj-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(20px,3vw,36px); max-width: 1000px; margin: 0 auto; }
+  @media (max-width: 760px) { .proj-cards { grid-template-columns: 1fr; } }
+  .proj-card { border: 1px solid var(--line); padding: clamp(24px,3vw,36px); display: flex; flex-direction: column; }
+  .proj-card h3 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(20px,2.2vw,24px); line-height: 1.3; margin: 0 0 10px; }
+  .proj-card .pc-meta { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); line-height: 1.7; margin: 0 0 16px; }
+  .proj-card p.pc-body { font-size: 14.5px; line-height: 1.85; margin: 0; }
+
+
+  /* --- Selected project overview and detail pages --- */
+  .proj-card { text-align: center; align-items: center; }
+  .proj-card .pc-body { margin-bottom: 22px !important; max-width: 47ch; }
+  .project-link { align-self: center; margin-top: auto; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--accent); padding-bottom: 3px; }
+  .project-link:hover, .project-link:focus-visible { color: var(--accent); }
+  .project-page .section-head { max-width: 800px; margin-left: auto; margin-right: auto; }
+  .project-page .project-subtitle { color: var(--muted); font-size: 14px; margin: 12px 0 0; line-height: 1.6; }
+  .project-copy { max-width: 680px; margin: 0 auto; font-size: 16px; line-height: 1.85; }
+  .project-copy h3 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 23px; margin: 34px 0 10px; }
+  .project-copy p { margin: 0 0 15px; }
+  .project-copy ul { padding-left: 22px; }
+  .project-copy blockquote { font-family: 'Playfair Display', serif; font-style: italic; margin: 28px 0; padding: 20px 24px; background: var(--alabaster); border-left: 2px solid var(--accent); font-size: 19px; line-height: 1.6; }
+  .project-note { max-width: 680px; margin: 40px auto 0; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+  .project-return { text-align: center; margin: 42px 0 0; }
+  .project-photos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: clamp(16px,2.4vw,28px); max-width: 1000px; margin: 35px auto; }
+  .project-photos img { width: 100%; height: auto; display: block; }
+  @media (max-width: 680px) { .project-photos { grid-template-columns: 1fr; } }
+
+
+  /* --- Weather project figures --- */
+  .weather-visuals { max-width: 1060px; margin: 50px auto 0; }
+  .weather-group { margin-top: 50px; }
+  .weather-group h3 { font-family: 'Playfair Display', serif; font-size: clamp(22px,3vw,30px); font-weight: 400; text-align: center; margin: 0 0 12px; }
+  .weather-intro { font-size: 15px; line-height: 1.75; text-align: center; max-width: 65ch; margin: 0 auto 26px; }
+  .weather-figure { margin: 0 auto 26px; max-width: 880px; width: 100%; }
+  .weather-figure img { display: block; width: 100%; height: auto; }
+  .weather-figure figcaption { color: var(--muted); font-size: 13px; text-align: center; line-height: 1.65; margin: 12px auto 0; max-width: 72ch; }
+  .weather-season { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  .weather-maps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; align-items: start; }
+  @media (max-width: 780px) { .weather-maps { grid-template-columns: 1fr; } .weather-group { margin-top: 38px; } }
+
+
+  /* --- Human Stories photograph sequence --- */
+  .light-photographs { max-width: 1000px; margin: 48px auto 0; }
+  .light-photographs h3 { font-family: 'Playfair Display', serif; text-align: center; font-weight: 400; font-size: clamp(22px,3vw,30px); margin: 0 0 28px; }
+  .light-photo-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(16px,2.4vw,28px); margin-bottom: clamp(16px,2.4vw,28px); }
+  .light-photo-row-mixed { grid-template-columns: minmax(0,1.014fr) minmax(0,.667fr); }
+  .light-photo-row img { display: block; width: 100%; height: auto; }
+  @media(max-width: 680px) { .light-photo-row, .light-photo-row-mixed { grid-template-columns: 1fr; } }
+
+  /* --- Story --- */
+  .story { max-width: 58ch; margin: 0 auto; text-align: center; }
+  .story p { font-size: 17px; line-height: 1.95; margin: 0 0 20px; }
+  .story p:first-child::first-letter { font-family: 'Playfair Display', serif; }
+
+  /* --- Collapsible resume --- */
+  .resume-toggle summary { list-style: none; cursor: pointer; text-align: center; display: block; }
+  .resume-toggle summary::-webkit-details-marker { display: none; }
+  .resume-toggle summary .kicker { display: block; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .resume-toggle summary .rt-title { display: block; font-family: 'Playfair Display', serif; font-size: clamp(26px,3.6vw,40px); }
+  .resume-toggle summary .rt-title::after { content: "  +"; color: var(--accent); }
+  .resume-toggle[open] summary .rt-title::after { content: "  \2013"; }
+  .resume-toggle summary .rt-hint { display: block; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .resume-body { margin-top: clamp(40px,5vw,60px); }
+  .rb-h { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; font-size: 22px; text-align: center; margin: 50px 0 28px; scroll-margin-top: 90px; }
+  .rb-h:first-child { margin-top: 0; }
+  .entry .blurb { font-size: 14.5px; line-height: 1.85; margin: 0; }
+
+  footer { text-align: center; padding: 34px 20px 50px; color: var(--muted); font-size: 12px; letter-spacing: 0.06em; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+  <nav id="siteNav">
+    <div class="nav-links left">
+      <a href="#photography">Photography</a>
+      <a href="#interior-design">Interior Design</a>
+      <a href="#story">My Story</a>
+    </div>
+    <div class="wordmark">Morgan Potter</div>
+    <div class="nav-links right">
+      <a href="#work-projects">Projects</a>
+      <a href="#top-tens">Top 10s</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </nav>
+
+  <div id="mainView">
+  <div class="hero-band" id="about"><div class="hero-photo">
+    <img src="assets/af0807d71647b0a6e25b.jpg" alt="Morgan Potter">
+  </div></div>
+
+  <div class="statement wrap">
+    <h1>Marketing, Design, and a Good Eye for Detail.</h1>
+    <p>Hi! My name is Morgan Potter. I take photos, design rooms, and study how brands grow. I started a photography business in high school, built a background in interior design, studied art history, and I'm now earning my Master of Science in Marketing at the McCombs School of Business at The University of Texas at Austin. When I'm not working on any of that, I'm usually at the piano or learning more about meteorology. This site is where it all comes together.</p>
+    <a class="cta" href="#photography">See the Work</a>
+  </div>
+
+<section class="section-pad" id="story">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">A Little About Me</p>
+        <h2>How I Got Here</h2>
+      </div>
+      <div class="story">
+        <p>I started MOPO Photo in high school in Southlake, Texas, shooting weddings, banquets, products and portraits, and I haven't stopped looking for the detail in things since.</p>
+        <p>At The University of Texas at Austin I studied Art History with minors in interior design, entrepreneurship and geography. I then worked in interior design studios in both Dallas and Austin, where I also had the chance to work on the marketing side.</p>
+        <p>My passion for marketing grew, and I knew I wanted to pursue it further and professionally. That led me to the Master of Science in Marketing program at the McCombs School of Business at The University of Texas at Austin, where I'm pairing my creative eye with data.</p>
+        <p>When I'm not in class, you'll find me at the piano, taking photos, trying a new restaurant, or redecorating. I'm always wanting to learn more about the weather, and I love an interior design passion project or a well-designed charcuterie board.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="spotlight" id="photography" style="background: var(--debonair);">
+    <div class="spotlight-grid">
+      <div class="spotlight-photo">
+        <div class="fret-edge top"></div><div class="fret-edge bottom"></div>
+        <div class="fret-edge left"></div><div class="fret-edge right"></div>
+        <div class="spotlight-main"><img src="assets/769ae7d964fe5a6a4372.jpg" alt="Two people laughing together on stone steps with bottles of beer, a lion-head fountain behind them"></div>
+      </div>
+      <div class="spotlight-text">
+        <h2>Photography</h2>
+        <p>MOPO Photo</p>
+        <a class="btn" href="#photos">See More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="spotlight reverse" id="interior-design" style="background: var(--sagepaint);">
+    <div class="spotlight-grid">
+      <div class="spotlight-text">
+        <h2>Interior Design</h2>
+        <p>and passion projects</p>
+        <a class="btn" href="#interior">See More</a>
+      </div>
+      <div class="spotlight-photo">
+        <div class="fret-edge top"></div><div class="fret-edge bottom"></div>
+        <div class="fret-edge left"></div><div class="fret-edge right"></div>
+        <div class="spotlight-main"><img src="assets/c70887b0ccec658af91f.jpg" alt="Rendering of a kitchen with navy glass-front cabinets, a pale blue island, brass pendant lanterns and striped bar stools" style="object-position: 50% 80%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" id="work-projects">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Academic &amp; Creative Work</p>
+        <h2>Selected Projects</h2>
+      </div>
+      <div class="proj-cards">
+        <article class="proj-card">
+          <h3>Liquid Death Strategy Project</h3>
+          <p class="pc-meta">Brand &amp; Growth Strategy &middot; Texas McCombs</p>
+          <p class="pc-body">An academic team case study exploring brand positioning, growth opportunities and go-to-market strategy for Liquid Death.</p>
+          <a class="project-link" href="#project-liquid-death">View Project &rarr;</a>
+        </article>
+        <article class="proj-card">
+          <h3>Exploring Severe Weather Patterns in Texas</h3>
+          <p class="pc-meta">Applied AI &middot; Texas McCombs</p>
+          <p class="pc-body">A Python-based analysis of nearly 60,000 severe weather reports, exploring how reported storm patterns in Texas have changed from 2000 to 2025.</p>
+          <a class="project-link" href="#project-severe-weather">View Project &rarr;</a>
+        </article>
+        <article class="proj-card">
+          <h3>Brutta Figura: Learning Tuscany Exhibition</h3>
+          <p class="pc-meta">Photography &middot; Visual Arts Center, UT Austin</p>
+          <p class="pc-body">Two photographs exhibited at UT Austin, exploring modern tourism and everyday life in Italy.</p>
+          <a class="project-link" href="#project-brutta-figura">View Project &rarr;</a>
+        </article>
+        <article class="proj-card">
+          <h3>Human Stories Through Light</h3>
+          <p class="pc-meta">Photography &amp; Visual Storytelling &middot; Learning Tuscany</p>
+          <p class="pc-body">A personal essay and photographic study of the role light plays in shaping human stories.</p>
+          <a class="project-link" href="#project-human-stories">View Project &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" id="top-tens">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">A Few Favorites</p>
+        <h2>Top 10s</h2>
+      </div>
+      <div class="list-grid">
+        <div class="list-col">
+          <h3>Favorite Restaurants, Around the World</h3>
+          <ol>
+            <li>Ristorante Buca Mario, Florence, Italy</li>
+            <li>Sammie's, Austin, Texas</li>
+            <li>Le Relais de l'Entrecôte, Paris, France</li>
+            <li>San Desiderio, Siena, Italy</li>
+            <li>Uchi, Austin, Texas</li>
+            <li>Javier's Gourmet Mexicano, Dallas, Texas</li>
+            <li>Locanda Coronari, Rome, Italy</li>
+            <li>Delphine, Copenhagen, Denmark</li>
+            <li>Blue Bonnet Cafe, Marble Falls, Texas</li>
+            <li>Loudmouth, Austin, Texas</li>
+            <li>Poogan's Porch, Charleston, South Carolina</li>
+          </ol>
+        </div>
+        <div class="list-col">
+          <h3>Favorite Places I've Traveled</h3>
+          <ol>
+            <li>Siena, Italy</li>
+            <li>The Amalfi Coast, Italy</li>
+            <li>Paris, France</li>
+            <li>Amsterdam, The Netherlands</li>
+            <li>The U.S. Virgin Islands</li>
+            <li>Carmel by the Sea, California</li>
+            <li>Charleston, South Carolina</li>
+            <li>Venice, Italy</li>
+            <li>Park City, Utah</li>
+            <li>Moab, Utah</li>
+          </ol>
+        </div>
+        <div class="list-col wide">
+          <h3>Things You'll Find in My Home</h3>
+          <ol>
+            <li>Candles! Malin and Goetz Bergamot and Flamingo Estate Jasmine and Damask Rose are my very favorites.</li>
+            <li>Friends and family! I love to host dinner parties and cook and bake for my loved ones.</li>
+            <li>Flowers. I love to keep vases full of flowers, especially hydrangeas, peonies, yellow roses, and daffodils.</li>
+            <li>Blankets and slippers. I tend to stay cold, so these are a must-have around the house.</li>
+            <li>Matchboxes! I collect them and have them from all my favorite restaurants. I keep bowls full of them.</li>
+            <li>Photos. I love to have framed photos of good memories, such as places I've traveled, friends and family, and pets.</li>
+            <li>Holiday decor. I always decorate for the holidays and love to make rooms feel festive through different seasons.</li>
+            <li>Baked goods. I love to bake cookies, brownies, cupcakes and more and leave them out for my roommates and friends to try!</li>
+            <li>Cheese. I am a big fan of cheese, and living near Antonelli's Cheese Shop amplifies that!</li>
+            <li>Letters and notes from loved ones! I keep birthday, holiday, anniversary, and postcard cards from friends, family, and loved ones in a box and love to go through them every once in a while.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad" id="resume">
+    <div class="wrap">
+      <details class="resume-toggle" id="resumeDetails">
+        <summary><span class="kicker">The Details</span><span class="rt-title">Resume</span><span class="rt-hint">Education, experience, projects and leadership</span></summary>
+        <div class="resume-body">
+
+          <h3 class="rb-h" id="education">Education</h3>
+          <div class="entry-list">
+            <div class="entry">
+              <div class="entry-top"><h3>The University of Texas at Austin, McCombs School of Business</h3><span class="meta">May 2027</span></div>
+              <p class="role">Master of Science in Marketing &middot; GPA 3.87</p>
+              <ul><li>Relevant coursework: Marketing Analytics, Data Analysis and Visualization, Brand and Growth Strategy</li></ul>
+            </div>
+            <div class="entry">
+              <div class="entry-top"><h3>The University of Texas at Austin, College of Fine Arts</h3><span class="meta">May 2025</span></div>
+              <p class="role">Bachelor of Fine Arts, Art History &middot; GPA 3.89</p>
+              <ul><li>Minors in Interior Design, Entrepreneurship, and Geography</li></ul>
+            </div>
+          </div>
+
+          <h3 class="rb-h" id="experience">Experience</h3>
+          <div class="entry-list">
+            <div class="entry">
+              <div class="entry-top"><h3>Forward Interiors</h3><span class="meta">Aug 2025 &ndash; May 2026 &middot; Dallas, TX</span></div>
+              <p class="role">Interior Design Assistant</p>
+              <ul><li>Audited daily and monthly sales records to ensure accuracy across orders, invoices, and client transactions</li><li>Managed end-to-end order processing for client projects to ensure timely, accurate design fulfillment</li><li>Streamlined financial tracking through an improved spreadsheet system, reducing administrative workload by 30%</li></ul>
+            </div>
+            <div class="entry">
+              <div class="entry-top"><h3>Sparrow Interiors and Gifts</h3><span class="meta">Jun 2025 &ndash; Aug 2025 &middot; Austin, TX</span></div>
+              <p class="role">Interior Design and Retail Intern</p>
+              <ul><li>Guided the interior design team by organizing project materials and preparing over 10 summer client installations</li><li>Engaged with customers in a retail setting, offering product insight and building a welcoming environment</li></ul>
+            </div>
+            <div class="entry">
+              <div class="entry-top"><h3>MOPO Photo</h3><span class="meta">Aug 2019 &ndash; Present &middot; Southlake, Texas</span></div>
+              <p class="role">Founder</p>
+              <ul><li>Founded and operated a business specializing in digital photography for weddings, banquets, products, and portraits</li><li>Designed and launched a custom website to showcase over 50 categorized photos to attract new clients</li></ul>
+            </div>
+          </div>
+
+          <h3 class="rb-h" id="projects">Projects</h3>
+          <div class="entry-list">
+            <div class="entry">
+              <div class="entry-top"><h3>Brand and Growth Strategy Capstone &mdash; The University of Texas at Austin</h3><span class="meta">Austin, TX</span></div>
+              <p class="role">Marketing Capstone Team</p>
+              <ul><li>Collaborating with a capstone team to evaluate Liquid Death's brand positioning and market growth opportunities</li><li>Developing data-driven marketing strategies to strengthen brand awareness and drive customer acquisition</li></ul>
+            </div>
+            <div class="entry">
+              <div class="entry-top"><h3>Learning Tuscany Photography &mdash; Brutta Figura Art Exhibition</h3><span class="meta">Siena, Italy &middot; Sep 2024</span></div>
+              <p class="role">Photographer</p>
+              <ul><li>Used digital cameras and Adobe Creative Cloud to edit and submit high-quality photographs for exhibition</li><li>Applied portrait lighting techniques from photography coursework in Italy across 100+ photos</li></ul>
+            </div>
+          </div>
+
+          <h3 class="rb-h" id="leadership">Leadership &amp; Skills</h3>
+          <div class="entry-list" style="margin-bottom: 50px;">
+            <div class="entry">
+              <div class="entry-top"><h3>Kappa Kappa Gamma &mdash; Vice President of Internal Affairs</h3><span class="meta">Jan &ndash; Dec 2024</span></div>
+              <ul><li>Collaborated with 3 executive offices (DEI, Academic, and Philanthropic) to align strategic priorities</li><li>Led regular meetings with 21 officers to address challenges, provide resources, and promote accountability</li></ul>
+            </div>
+            <div class="entry">
+              <div class="entry-top"><h3>Kappa Kappa Gamma &mdash; Ritual and History Director</h3><span class="meta">Jan &ndash; Dec 2023</span></div>
+              <ul><li>Coordinated logistics for over 300 member sorority events, including vendor and venue management</li><li>Managed and maintained an archive of 1,000+ historical artifacts and records, enhancing its legacy</li></ul>
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <h3>Skills</h3>
+              <div class="skill-pills"><span>R Studio</span><span>Adobe Photoshop</span><span>ArcGIS</span><span>Microsoft Office</span></div>
+            </div>
+            <div>
+              <h3>Languages &amp; Interests</h3>
+              <div class="skill-pills"><span>French</span><span>Spanish</span><span>Piano</span><span>Meteorology</span><span>DIY Projects</span></div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section-pad" id="contact">
+    <div class="wrap contact-wrap">
+      <div class="section-head" style="margin-bottom: 20px;">
+        <h2>Contact</h2>
+      </div>
+      <div class="links" style="flex-wrap: wrap; text-transform: none;">
+        <a href="mailto:morganpottermo@gmail.com">morganpottermo@gmail.com</a>
+        <a href="mailto:mep3787@eid.utexas.edu">mep3787@eid.utexas.edu</a>
+        <a href="https://www.linkedin.com/in/morganpotter26" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div id="galleryView" hidden>
+    <section class="section-pad" style="border-top: none;">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Photography</p>
+          <h2>More of My Work</h2>
+        </div>
+        <div class="masonry">
+          <figure class="m-item"><img src="assets/ef0201801d96427c9ed0.jpg" alt="Blue heeler sitting in a grassy field at sunset" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/d31bf107367d5886f77f.jpg" alt="Woman in a red dress standing in a sunlit Italian piazza with pastel buildings behind her" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/13503343b3011c34ca5c.jpg" alt="Spectators watching a horse and rider through a dark wooden opening onto a crowded piazza" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/3158e0aa8f1d9fa62a9b.jpg" alt="Four people standing in a sunlit, crowded Italian piazza with long shadows across the brick pavement" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/21d55db5676090b54cac.jpg" alt="Gold cuffs, bracelets and chain necklaces displayed on a wooden tray and jewelry bust" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/1c9e0312564b9fe23770.jpg" alt="Gondolas on the Grand Canal in front of the Rialto Bridge" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/8ea8d5fcbcfe125600a0.jpg" alt="People walking across a stone piazza, seen from above" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/44420f1b398c0ddfbf07.jpg" alt="Man pointing upward with a young girl on his shoulders in a crowd" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/70e62740bd1f9cf80b4a.jpg" alt="Cheerleader with pink pom-poms raised under a rising moon" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/f5cb68ba35964f89d488.jpg" alt="Woman in a blue and white floral dress carrying a yellow bag along a cobblestone street" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/fcce58c50e947b1ea772.jpg" alt="Lit candles and a framed icon beside a marble altar rail, with a man's arm resting on the rail" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/85707f7c1acb7dc166ba.jpg" alt="Rays of sunlight falling across a hillside street as people walk uphill" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/59a65b9041a07eadf969.jpg" alt="Cologne bottles and gold pendants on a purple pouch beside an Instagram sign" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/b556856c3ba8fbae3df7.jpg" alt="Two people eating gelato on a stone ledge beneath tall arched wooden doors" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/73e3dff1ae02f8e79fca.jpg" alt="Uniformed officers standing over seated people on a street, with a small dog peeking out of a green bag" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/ac25a5074606d1273a06.jpg" alt="Woman reading a book by an open window in a beam of sunlight" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/be39f8a3afa4ddb20671.jpg" alt="Blue heeler looking up at its owner during a golden-hour sunset" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/10f3a1670bee940d8600.jpg" alt="Water bus crossing a rainy Venice canal, with a passenger in a yellow poncho" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/93be07d5a056857e5e87.jpg" alt="Sculpted angel bust lit by a shaft of light in a dim church" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/c3a9451a0b4baece75de.jpg" alt="Two people laughing on stone steps with bottles of beer" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/ced0313f5ea696fc9087.jpg" alt="Smiling cheerleader in a green letterman jacket on a football field at night" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/b18244a1ac14cd905dc9.jpg" alt="Two people walking arm in arm through a busy piazza beside a stone loggia" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/4b4c8fed62d15ece0a24.jpg" alt="Close detail of a marble sculpture of a figure whose hair is turning into leaves, lit from above" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/7063e26716befc7564ae.jpg" alt="Woman in pink shoes sitting on a stone wall overlooking hills, framed between a stone pillar and a brick wall with a defibrillator sign" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/3b9bc6d8d561dd865fc1.jpg" alt="Silver and turquoise bracelets, a Cartier box and beaded necklaces in a boutique display" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/09a8b5aff2eb0cc34a62.jpg" alt="Sunlight flaring off a car windshield on a narrow street, with a man standing beside it" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/864d79daea903c3f1e57.jpg" alt="People sitting and resting beside stone posts in a brick-paved piazza" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/47872e5632604778c09f.jpg" alt="Cheerleaders cheering with green pom-poms on the sideline at night" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/2b6d53b60ed0cf50cce7.jpg" alt="Passengers on a train platform beside a red train" loading="lazy"></figure>
+          <figure class="m-item"><img src="assets/5abe3d9273d75f033cca.jpg" alt="Person walking down a sunny street lined with scooters and flower boxes" loading="lazy"></figure>
+        </div>
+        <p style="text-align: center; margin-top: 50px;"><a class="back-link" href="#photography">&larr; Back to the site</a></p>
+      </div>
+    </section>
+  </div>
+
+  <div id="interiorView" hidden>
+    <section class="section-pad" style="border-top: none;">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Interior Design</p>
+          <h2>Projects</h2>
+        </div>
+        <div class="proj">
+          <h3 class="proj-title">Bedroom Project</h3>
+          <div class="proj-pair">
+            <figure class="m-fig"><img src="assets/0ab0959f04908c2642e7.jpg" alt="Rendering of a bedroom with a bed dressed in light blue and white bedding under a blue canopy, a gold mirror and a white dresser" loading="lazy"><figcaption>Rendering</figcaption></figure>
+            <figure class="m-fig"><img src="assets/1f100b2d6093a5b07895.jpg" alt="Second rendering of the bedroom from above, showing the bed, a woven rug, a white loveseat, gold floor lamps and a framed mirror" loading="lazy"><figcaption>Rendering</figcaption></figure>
+          </div>
+          <div class="proj-pair">
+            <figure class="m-fig"><img src="assets/806d5cbcfee6f6fe1614.jpg" alt="Finished bedroom with a bed under a light blue fabric canopy, blue-bordered white bedding, a striped bed skirt, a gold arched mirror and a white nightstand" loading="lazy"><figcaption>Finished room</figcaption></figure>
+            <figure class="m-fig"><img src="assets/85e9e99932c5f12ff9ba.jpg" alt="Finished bedroom seen from the foot of the bed, with a blue canopy over the headboard, ruffled pillows, a faux-fur throw and a small decorated tree by the window" loading="lazy"><figcaption>Finished room</figcaption></figure>
+            <figure class="m-fig"><img src="assets/c88fcefd6a997a5bc18e.jpg" alt="Bedroom wall above a daybed with ruffled white pillows, flanked by two lamps with blue scalloped shades" loading="lazy"><figcaption>Room detail</figcaption></figure>
+            <figure class="m-fig"><img src="assets/89adb3a2edbe6f5410d6.jpg" alt="Three framed damask prints in green, orange and teal hung above a daybed with ruffled white pillows and a plush toy" loading="lazy"><figcaption>Finished room, enhanced with AI-assisted tools</figcaption></figure>
+          </div>
+        </div>
+        <div class="proj">
+          <h3 class="proj-title">Living Room Project</h3>
+          <div class="proj-pair">
+            <figure class="m-fig"><img src="assets/2f7a2a21a4d7127b8865.jpg" alt="Room Planner rendering of a living room with a white sectional, green patterned pillows, a horse painting between two sconces and a round wood coffee table" loading="lazy"><figcaption>Rendering</figcaption></figure>
+            <figure class="m-fig"><img src="assets/7d14f8807dc549507af5.jpg" alt="Finished living room with a cream sectional, green patterned pillows, a large horse painting between two brass sconces and a round glass-top coffee table" loading="lazy"><figcaption>Finished room</figcaption></figure>
+          </div>
+          <figure class="m-fig proj-wide"><img src="assets/56a4d798a80cd6aecb31.jpg" alt="Straight-on view of the finished living room with a cream sectional, green patterned pillows, table lamps on both sides and a horse painting centered on the wall" loading="lazy"><figcaption>Finished room, retouched with AI-assisted tools</figcaption></figure>
+        </div>
+        <div class="proj">
+          <h3 class="proj-title">Hardin House Dorm Room, UT Austin</h3>
+          <div class="proj-pair dorm">
+            <figure class="m-fig"><img src="assets/46f1b9100de7a67237da.jpg" alt="Rendering of a dorm room with three pink beds, white upholstered headboards, navy bolster pillows and a blue and white striped rug" loading="lazy"><figcaption>Rendering</figcaption></figure>
+            <figure class="m-fig"><img src="assets/9b620c59f35e5e7a3ac2.jpg" alt="Finished dorm room with three beds, white upholstered headboards, monogram signs on the wall and personalized pillows, with three young women standing beside the beds" loading="lazy"><figcaption>Finished room</figcaption></figure>
+          </div>
+        </div>
+        <div class="proj">
+          <h3 class="proj-title">Dallas Office Project</h3>
+          <div class="proj-pair">
+            <figure class="m-fig"><img src="assets/16e2e7074b4bca89be48.jpg" alt="Mood board for an office seating nook with two gray swivel chairs, brown woven pillows, a dark textured side table, a wood coffee table and a corner shelf" loading="lazy"><figcaption>Mood board</figcaption></figure>
+            <figure class="m-fig"><img src="assets/f5331e3c1683f4159e33.jpg" alt="Second mood board of the office seating nook furniture, showing two gray swivel chairs, a hammered bronze side table, a wood coffee table and a tall corner shelf" loading="lazy"><figcaption>Mood board</figcaption></figure>
+          </div>
+          <div class="proj-pair">
+            <figure class="m-fig"><img src="assets/aa4c7677e9563cccb9af.jpg" alt="Finished office seating nook in a corner of windows, with two tan swivel chairs, brown woven pillows, a dark side table and a black corner shelf" loading="lazy"><figcaption>Finished space</figcaption></figure>
+            <figure class="m-fig"><img src="assets/ca725fbd46bfc1bb8090.jpg" alt="Finished office seating nook seen from another angle, with two tan swivel chairs facing a dark textured side table beside a window wall" loading="lazy"><figcaption>Finished space</figcaption></figure>
+          </div>
+        </div>
+        <div class="proj">
+          <h3 class="proj-title">Passion Projects</h3>
+          <div class="work-grid">
+            <div class="work-item"><div class="frame"><img src="assets/89d161c121cda1a65186.jpg" alt="Living room mood board in blush pink, terracotta and light blue with a cream sofa, horse artwork and a burl coffee table" loading="lazy"></div></div>
+            <div class="work-item"><div class="frame"><img src="assets/541a3cbfe05595f71f5d.jpg" alt="Living room mood board in olive green and pink with a white sectional, two egret prints and a burl coffee table" loading="lazy"></div></div>
+            <div class="work-item"><div class="frame"><img src="assets/915773798ef832546613.jpg" alt="Living room mood board in sage and cream with a cream sofa, leopard-print rug and pale wood coffee table" loading="lazy"></div></div>
+            <div class="work-item"><div class="frame"><img src="assets/9b70085f2c48944f3105.jpg" alt="Living room mood board in soft blue and natural jute with a cream sectional, fringed blue swivel chairs and framed watercolor prints" loading="lazy"></div></div>
+          </div>
+          <div class="proj-trio">
+            <figure class="m-fig"><img src="assets/ba077ca88e3904554308.jpg" alt="Rendering of a white living area with a grand piano, a brass chandelier, striped benches and framed coastal art" loading="lazy"><figcaption>Living area rendering</figcaption></figure>
+            <figure class="m-fig"><img src="assets/cdc948e8b0af675f5310.jpg" alt="Rendering of a kitchen with navy glass-front cabinets, a pale blue island, brass pendant lanterns and striped bar stools" loading="lazy"><figcaption>Kitchen rendering</figcaption></figure>
+            <figure class="m-fig"><img src="assets/eb4d4c0089251ad2d6aa.jpg" alt="Second rendering of the kitchen from the other side, showing the island, striped bar stools and herringbone backsplash" loading="lazy"><figcaption>Kitchen rendering</figcaption></figure>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 50px;"><a class="back-link" href="#interior-design">&larr; Back to the site</a></p>
+        <p style="font-size: 12px; line-height: 1.8; color: var(--muted); max-width: 72ch; margin: 40px auto 0; text-align: center;">All independent design concepts, mood boards, and creative compositions are my own. Select projects incorporate third-party product and reference imagery for conceptual and illustrative purposes, with ownership remaining with the respective rights holders. Some photographs have been digitally enhanced or retouched using AI-assisted tools for lighting, composition, and visual presentation.</p>
+      </div>
+    </section>
+  </div>
+
+
+  <section class="section-pad project-page" id="project-liquid-death" hidden style="border-top: none;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Selected Projects</p>
+        <h2>Liquid Death Strategy Project</h2>
+        <p class="project-subtitle">Brand &amp; Growth Strategy Capstone &middot; Master of Science in Marketing &middot; Fall 2026</p>
+      </div>
+      <div class="project-copy">
+
+        <h3>The Challenge</h3>
+        <p>For our Brand and Growth Strategy course, my team explored how Liquid Death could strengthen its positioning and grow through new consumption occasions. We looked at how the brand could reach the right audience while maintaining a distinctive identity.</p>
+        <h3>Our Approach</h3>
+        <p>We evaluated customer segments, brand positioning, channel strategy and the economics of customer acquisition. We compared alternative go-to-market approaches and considered how a pilot could test our assumptions before scaling.</p>
+        <h3>My Role</h3>
+        <p>My assigned workstream included the balance between brand-building and demand-generation activity, as well as KPI funnel planning, performance measures and decision thresholds.</p>
+        <h3>Skills &amp; Takeaways</h3>
+        <p>Brand strategy, consumer insights, customer segmentation, go-to-market planning, marketing performance measurement and team collaboration.</p>
+        <p>This project helped me connect creative brand thinking with the quantitative considerations behind a growth strategy.</p>
+      </div>
+
+      <p class="project-note">Academic team case study completed at Texas McCombs; not commissioned by Liquid Death. Detailed recommendations, project files and course-provided materials are not published.</p>
+      <p class="project-return"><a class="back-link" href="#work-projects">&larr; Back to Projects</a></p>
+    </div>
+  </section>
+
+  <section class="section-pad project-page" id="project-severe-weather" hidden style="border-top: none;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Selected Projects</p>
+        <h2>Exploring Severe Weather Patterns in Texas, 2000&ndash;2025</h2>
+        <p class="project-subtitle">Applied AI &middot; Texas McCombs &middot; Fall 2026</p>
+        <p class="project-subtitle">Coding and analysis done by Morgan Potter and Elle McGovern with AI assistance.</p>
+      </div>
+      <div class="project-copy">
+
+        <h3>The Question</h3>
+        <p>How have the timing, geographic distribution and magnitude of reported severe weather events in Texas changed over the past 26 years? This project gave me the opportunity to combine my longtime interest in meteorology with the technical skills I was developing in graduate school.</p>
+        <h3>Our Approach</h3>
+        <p>We used Python to prepare and analyze 59,988 NOAA Storm Events reports of hail, tornadoes and thunderstorm winds. We compared two equal 13-year periods, examined seasonal and geographic patterns, and incorporated historical ENSO information and radar-based hail observations.</p>
+        <h3>What We Found</h3>
+        <ul>
+          <li>May was the most active month overall, and reports became more concentrated in spring in the more recent period.</li>
+          <li>After applying a consistent minimum hail diameter of one inch, reported hail events increased 22.2% between the two periods, even though total hail reports decreased.</li>
+          <li>Reporting practices, technology and population changes may contribute to these patterns; the analysis does not establish a change in actual storm frequency.</li>
+        </ul>
+        <h3>Skills &amp; Takeaways</h3>
+        <p>Python, data preparation, exploratory data analysis, data visualization and communicating findings responsibly.</p>
+      </div>
+
+
+      <div class="weather-visuals">
+        <div class="weather-group">
+          <h3>Reporting Criteria &amp; Historical Comparisons</h3>
+          <p class="weather-intro">Our team found that the apparent direction of change in hail reports depended on whether both periods were measured using the same definition.</p>
+          <figure class="weather-figure"><img src="assets/d994ec1b8fe0543a14cb.webp" width="1054" height="586" alt="Annual hail counts from 2000 to 2025, comparing all hail reports with reports at least one inch, with a dashed line marking the reporting threshold change in 2010." loading="lazy"><figcaption>The reporting definition changed in 2010. Applying a consistent one-inch minimum diameter makes comparisons across the two periods more meaningful.</figcaption></figure>
+        </div>
+        <div class="weather-group">
+          <h3>Seasonal Patterns</h3>
+          <p class="weather-intro">Comparing the monthly distribution of severe weather reports across the two periods reveals a shift toward spring, particularly May.</p>
+          <div class="weather-season"><figure class="weather-figure"><img src="assets/c77f23a5cb8f465349ca.webp" width="1066" height="432" alt="Monthly distribution of hail reports in 2000–2012 and 2013–2025, with a higher peak in May during the later period." loading="lazy"><figcaption>Hail: May accounts for a larger share of reports in the later period.</figcaption></figure><figure class="weather-figure"><img src="assets/256773b95ee2f8f31fc6.webp" width="1066" height="444" alt="Monthly distribution of thunderstorm wind reports by period, showing the peak moving from June to May." loading="lazy"><figcaption>Thunderstorm wind: the peak month shifted from June to May.</figcaption></figure><figure class="weather-figure"><img src="assets/38fc1a2eeb5ee92ab3c2.webp" width="1066" height="490" alt="Monthly distribution of tornado reports by period, showing a sharper peak in May in the later period." loading="lazy"><figcaption>Tornadoes: May accounts for about 36% of later-period reports versus about 24% in the earlier period.</figcaption></figure></div>
+        </div>
+        <div class="weather-group">
+          <h3>Geographic Distribution</h3>
+          <p class="weather-intro">These maps show reported event locations across Texas, rather than the complete distribution of all storms.</p>
+          <div class="weather-maps"><figure class="weather-figure"><img src="assets/5e05c81b1374886a322e.webp" width="812" height="788" alt="Map of reported hail events across Texas, with notable concentrations in the Panhandle and central and northern Texas." loading="lazy"><figcaption>Hail reports</figcaption></figure><figure class="weather-figure"><img src="assets/049067a30814fd0cbf7e.webp" width="812" height="728" alt="Map of thunderstorm wind reports across Texas, distributed widely across the state." loading="lazy"><figcaption>Thunderstorm wind reports</figcaption></figure><figure class="weather-figure"><img src="assets/d1d7e8791829a8f9ceb2.webp" width="824" height="798" alt="Map of tornado reports across Texas, with a more sparse distribution than the other storm types." loading="lazy"><figcaption>Tornado reports</figcaption></figure></div>
+        </div>
+      </div>
+      <p class="project-note">Collaborative academic research using public NOAA weather data. Selected project figures are reproduced here; the full report is not published.</p>
+      <p class="project-return"><a class="back-link" href="#work-projects">&larr; Back to Projects</a></p>
+    </div>
+  </section>
+
+  <section class="section-pad project-page" id="project-brutta-figura" hidden style="border-top: none;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Selected Projects</p>
+        <h2>Brutta Figura: Learning Tuscany Exhibition</h2>
+        <p class="project-subtitle">Learning Tuscany &middot; The University of Texas at Austin &middot; 2024</p>
+      </div>
+      <div class="project-copy">
+
+        <h3>The Exhibition</h3>
+        <p>During a six-week study abroad program in Tuscany, I explored how photography can document tourism and everyday life through a different lens. Our work was informed by an art history course that examined pilgrimage in Italian culture, encouraging us to look beyond familiar postcard views and find stories in ordinary scenes.</p>
+        <p>Two of my photographs were included in <em>Brutta Figura, Learning Tuscany 2024</em>, a group exhibition at UT Austin's Visual Arts Center from September 20 to October 26, 2024.</p>
+        <h3>Selected Works</h3>
+      </div>
+
+      <div class="project-photos">
+        <figure class="m-fig"><img src="assets/ef6761cf4d2d9baa3f0c.jpg" alt="Overhead photograph of people walking across a stone piazza" loading="lazy"><figcaption>Exhibition photograph &middot; Morgan Potter</figcaption></figure>
+        <figure class="m-fig"><img src="assets/30945a3b97786e02808e.jpg" alt="Two people sharing a candid moment while seated on stone steps in Italy" loading="lazy"><figcaption>Exhibition photograph &middot; Morgan Potter</figcaption></figure>
+      </div>
+      <p class="project-return"><a class="back-link" href="https://utvac.org/event/brutta-figura-learning-tuscany-2024" target="_blank" rel="noopener noreferrer">View the official exhibition &rarr;</a></p>
+      <p class="project-note">Original photography by Morgan Potter.</p>
+      <p class="project-return"><a class="back-link" href="#work-projects">&larr; Back to Projects</a></p>
+    </div>
+  </section>
+
+  <section class="section-pad project-page" id="project-human-stories" hidden style="border-top: none;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Selected Projects</p>
+        <h2>Human Stories Through Light</h2>
+        <p class="project-subtitle">Photography Final Project &middot; Learning Tuscany &middot; July 2024</p>
+      </div>
+      <div class="project-copy">
+
+        <h3>The Inspiration</h3>
+        <p>This project began with a childhood memory of my Nana helping me overcome my fear of the dark. She taught me to see darkness as quiet and peaceful, while light brought energy and movement into a space. Years later, that lesson became the inspiration for my photography in Italy.</p>
+        <h3>The Concept</h3>
+        <p>My personal essay explores how sunlight, apartment lamps and street lights can reveal human stories. Light can suggest the time of day, shape a mood and illuminate details that might otherwise go unnoticed. The contrast between light and darkness became the thread connecting my photographs.</p>
+        <blockquote>&ldquo;To me, in darkness, there is peace, calm, and quiet, and in the light, there is what I love to photograph.&rdquo;</blockquote>
+        <p>The project brought together personal storytelling, observation, composition and the role of light in creating a narrative.</p>
+        <h3>Skills &amp; Takeaways</h3>
+        <p>Photography, visual storytelling, creative writing and artistic interpretation.</p>
+      </div>
+
+      <div class="light-photographs">
+        <h3>Selected Photographs</h3>
+        <div class="light-photo-row"><figure class="m-fig"><img src="assets/975b22d33bff662ced51.webp" alt="A child sitting on an adult’s shoulders as he points toward something in a sunlit piazza." width="2048" height="1365" loading="lazy"></figure><figure class="m-fig"><img src="assets/b34e7f383ed2c586421e.webp" alt="Four people standing in a crowded piazza with long shadows on the stone pavement." width="2048" height="1365" loading="lazy"></figure></div>
+        <div class="light-photo-row light-photo-row-mixed"><figure class="m-fig"><img src="assets/32cccc42c3600eb2feff.webp" alt="A shaft of sunlight illuminates a street with pedestrians and parked cars." width="2048" height="2019" loading="lazy"></figure><figure class="m-fig"><img src="assets/722cc9182cc80937eadf.webp" alt="Light falling across a carved marble sculpture with leaves above its head." width="1365" height="2048" loading="lazy"></figure></div>
+        <div class="light-photo-row"><figure class="m-fig"><img src="assets/3cd1935e63a5fe4c65bf.webp" alt="A person reading a book beside a bright open window." width="2048" height="1366" loading="lazy"></figure><figure class="m-fig"><img src="assets/736660cfd163fb85c380.webp" alt="Overhead view of people moving across a stone piazza, with light spilling across the pavement." width="2048" height="1388" loading="lazy"></figure></div>
+      </div>
+      <p class="project-note">Original personal essay and photography project by Morgan Potter.</p>
+      <p class="project-return"><a class="back-link" href="#work-projects">&larr; Back to Projects</a></p>
+    </div>
+  </section>
+
+  <footer>Morgan Potter · Austin, TX</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const siteNav = document.getElementById('siteNav');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = siteNav.classList.toggle('menu-open');
+    menuBtn.classList.toggle('open', isOpen);
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  const resumeDetails = document.getElementById('resumeDetails');
+  function openForHash() {
+    const h = location.hash;
+    if (!h) return;
+    const el = document.querySelector(h);
+    if (el && resumeDetails.contains(el) || h === '#resume') {
+      resumeDetails.open = true;
+      if (el) setTimeout(() => el.scrollIntoView(), 0);
+    }
+  }
+  window.addEventListener('hashchange', openForHash);
+  document.querySelectorAll('a[href="#resume"]').forEach(a => a.addEventListener('click', () => { resumeDetails.open = true; }));
+  openForHash();
+  function route() {
+    const gv = document.getElementById('galleryView'), iv = document.getElementById('interiorView'), mv = document.getElementById('mainView');
+    const pages = Array.from(document.querySelectorAll('.project-page'));
+    const h = location.hash;
+    const activeProject = pages.find(page => '#' + page.id === h);
+    const wasHidden = mv.hidden;
+    pages.forEach(page => { page.hidden = page !== activeProject; });
+    gv.hidden = h !== '#photos';
+    iv.hidden = h !== '#interior';
+    mv.hidden = Boolean(activeProject || h === '#photos' || h === '#interior');
+    if (mv.hidden) {
+      window.scrollTo(0, 0);
+    } else if (wasHidden && h) {
+      const el = document.getElementById(h.slice(1));
+      if (el) el.scrollIntoView();
+    }
+    siteNav.classList.remove('menu-open');
+    menuBtn.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+  }
+  window.addEventListener('hashchange', route);
+  route();
+</script>
+
+</body>
+</html>
